@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CALC-G Pro</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/11.8.0/math.js"></script>
+</head>
+<body>
+
+<!-- SPLASH SCREEN -->
+<div class="splash-screen" id="splashScreen">
+    <div class="splash-logo">
+        <span class="splash-g" id="splashG">G</span>
+        <span class="splash-calc" id="splashCalc">CALC-</span>
+    </div>
+    <div class="splash-tagline">Scientific Calculator Pro</div>
+    <div class="splash-bar"><div class="splash-bar-fill"></div></div>
+</div>
+
+<!-- LAYOUT ROOT -->
+<div class="layout-root" id="layoutRoot" style="opacity:0;">
+
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <span class="sidebar-title">CALC-G</span>
+            <button class="sidebar-close" id="sidebarClose">✕</button>
+        </div>
+
+        <div class="sidebar-section-label">Simple Calculator</div>
+        <button class="sidebar-item" data-mode="fractions">⁄ &nbsp; Fractions</button>
+        <button class="sidebar-item" data-mode="percentages">% &nbsp; Percentages</button>
+        <button class="sidebar-item" data-mode="exponentiation">xⁿ &nbsp; Exponentiation</button>
+        <button class="sidebar-item" data-mode="roots">√ &nbsp; Root of a number</button>
+        <button class="sidebar-item" data-mode="logarithms">log &nbsp; Logarithms</button>
+
+        <div class="sidebar-divider"></div>
+
+        <div class="sidebar-section-label">Scientific Calculator</div>
+        <button class="sidebar-item" data-mode="derivatives">d/dx &nbsp; Derivatives</button>
+        <button class="sidebar-item" data-mode="integrals">∫ &nbsp; Integrals</button>
+        <button class="sidebar-item" data-mode="equations">= &nbsp; Equations</button>
+        <button class="sidebar-item" data-mode="matrices">⊞ &nbsp; Matrices</button>
+        <button class="sidebar-item" data-mode="trigonometry">∠ &nbsp; Trigonometry</button>
+
+        <div class="sidebar-footer">
+            <div class="theme-switch-wrapper">
+                <span class="theme-label">☀️</span>
+                <label class="theme-switch" for="themeCheckbox">
+                    <input type="checkbox" id="themeCheckbox" />
+                    <div class="slider round"></div>
+                </label>
+                <span class="theme-label">🌙</span>
+            </div>
+        </div>
+    </aside>
+
+    <!-- SIDEBAR OVERLAY -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-content" id="mainContent">
+
+        <!-- TOP BAR -->
+        <div class="top-bar anim-topbar">
+            <div class="top-bar-left">
+                <button class="hamburger-btn" id="hamburgerBtn">
+                    <span></span><span></span><span></span>
+                </button>
+                <h1 class="app-title">CALC-G</h1>
+                <div class="mode-badge" id="modeBadge">Standard</div>
+            </div>
+            <div class="top-bar-right">
+                <button class="about-btn" id="aboutBtn" title="About CALC-G">ℹ</button>
+            </div>
+        </div>
+
+        <!-- DISPLAY -->
+        <div class="display-section anim-display">
+            <div class="display-mode-hint" id="modeHint"></div>
+            <div class="calc-expression-display" id="calcExpression"></div>
+            <input type="text" id="calcDisplay" class="calc-result" value="0" readonly />
+        </div>
+
+        <!-- MODE PANEL -->
+        <div class="mode-panel" id="modePanel"></div>
+
+        <!-- BUTTON GRID -->
+        <div class="button-grid" id="mainGrid">
+            <button class="calc-btn btn-scientific" data-val="1/">1/x</button>
+            <button class="calc-btn btn-scientific" data-val="e">e</button>
+            <button class="calc-btn btn-operator" data-val="(">(</button>
+            <button class="calc-btn btn-operator" data-val=",">,</button>
+            <button class="calc-btn btn-operator" data-val=")">)</button>
+            <button class="calc-btn btn-action" data-action="swap">⇄</button>
+            <button class="calc-btn btn-action" data-action="backspace">⌫</button>
+
+            <button class="calc-btn btn-scientific" data-val="nthRoot(">y√x</button>
+            <button class="calc-btn btn-scientific" data-val="^">x^y</button>
+            <button class="calc-btn btn-number" data-val="7">7</button>
+            <button class="calc-btn btn-number" data-val="8">8</button>
+            <button class="calc-btn btn-number" data-val="9">9</button>
+            <button class="calc-btn btn-operator" data-val="/">÷</button>
+            <button class="calc-btn btn-action" data-action="clear">C</button>
+
+            <button class="calc-btn btn-scientific" data-val="cbrt(">³√x</button>
+            <button class="calc-btn btn-scientific" data-val="^3">x³</button>
+            <button class="calc-btn btn-number" data-val="4">4</button>
+            <button class="calc-btn btn-number" data-val="5">5</button>
+            <button class="calc-btn btn-number" data-val="6">6</button>
+            <button class="calc-btn btn-operator" data-val="*">×</button>
+            <button class="calc-btn btn-equal" data-action="=">=</button>
+
+            <button class="calc-btn btn-scientific" data-val="sqrt(">√x</button>
+            <button class="calc-btn btn-scientific" data-val="^2">x²</button>
+            <button class="calc-btn btn-number" data-val="1">1</button>
+            <button class="calc-btn btn-number" data-val="2">2</button>
+            <button class="calc-btn btn-number" data-val="3">3</button>
+            <button class="calc-btn btn-operator" data-val="-">-</button>
+
+            <button class="calc-btn btn-scientific" data-val="log10(">log</button>
+            <button class="calc-btn btn-scientific" data-val="10^">10^x</button>
+            <button class="calc-btn btn-number" data-val="0">0</button>
+            <button class="calc-btn btn-action" data-action="negate">±</button>
+            <button class="calc-btn btn-number" data-val=".">.</button>
+            <button class="calc-btn btn-operator" data-val="+">+</button>
+        </div>
+
+    </div><!-- /main-content -->
+</div><!-- /layout-root -->
+
+<!-- ABOUT MODAL -->
+<div class="about-overlay" id="aboutOverlay">
+    <div class="about-modal">
+        <button class="about-close" id="aboutClose">✕</button>
+
+        <div class="about-logo">CALC-G</div>
+        <div class="about-version">Version 2.0 · Web Edition</div>
+
+        <p class="about-desc">
+            CALC-G is a high-performance scientific calculator built for students, engineers, and space enthusiasts.
+            Inspired by the physics of antigravity, it brings the power of advanced mathematics to your fingertips.
+        </p>
+
+        <div class="about-features">
+            <div class="about-feature">⚡ Real-time math evaluation</div>
+            <div class="about-feature">🧮 10 scientific modes</div>
+            <div class="about-feature">🌙 Light &amp; Dark themes</div>
+            <div class="about-feature">📱 Fully mobile responsive</div>
+            <div class="about-feature">∫ Integrals &amp; Derivatives</div>
+            <div class="about-feature">⊞ Matrix operations</div>
+            <div class="about-feature">∠ Trigonometry &amp; Logarithms</div>
+            <div class="about-feature">🔢 Fraction &amp; Percentage tools</div>
+        </div>
+
+        <div class="about-footer">
+            Built with ❤️ using HTML, CSS &amp; JavaScript · Powered by <strong>math.js</strong>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
